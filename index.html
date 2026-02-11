@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7. Sınıf Matematik Oyunu</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px;
+    }
+    .quiz-container {
+        background: #fff;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        max-width: 600px;
+        width: 100%;
+    }
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+    }
+    .question {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    .options button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        background-color: #3498db;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .options button:hover {
+        background-color: #2980b9;
+    }
+    .score {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #27ae60;
+        text-align: center;
+    }
+    .next-btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        background-color: #e67e22;
+        color: white;
+        cursor: pointer;
+    }
+    .next-btn:hover {
+        background-color: #d35400;
+    }
+</style>
+</head>
+<body>
+
+<h1>7. Sınıf Matematik Oyunu 🎮</h1>
+
+<div class="quiz-container">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <button class="next-btn" id="nextBtn" style="display:none;">Sonraki Soru</button>
+    <div class="score" id="score"></div>
+</div>
+
+<script>
+const quiz = [
+    { 
+        question: "3/4 + 5/6 işleminin sonucu kaçtır?", 
+        options: ["1 7/12", "1 1/2", "1 5/6", "2"], 
+        answer: "1 7/12" 
+    },
+    { 
+        question: "0,36 sayısını kesir olarak yazınız.", 
+        options: ["9/25", "36/100", "18/50", "7/20"], 
+        answer: "36/100" 
+    },
+    { 
+        question: "Bir sınıfta kız ve erkek öğrenci sayısı 3:4 oranındadır. Kız öğrenci 15 ise toplam öğrenci sayısı kaçtır?", 
+        options: ["35", "30", "40", "45"], 
+        answer: "35" 
+    },
+    { 
+        question: "3x + 5 = 20 denklemini çözünüz.", 
+        options: ["x = 3", "x = 5", "x = 15", "x = 7"], 
+        answer: "x = 5" 
+    },
+    { 
+        question: "Bir dikdörtgenin kısa kenarı 6 cm, uzun kenarı kısa kenarın 3 katı ise alanı kaç cm²’dir?", 
+        options: ["108", "72", "96", "120"], 
+        answer: "108" 
+    },
+    { 
+        question: "Bir ürün %20 indirimle 80 TL olmuş. İndirimsiz fiyatı kaç TL’dir?", 
+        options: ["100", "90", "120", "110"], 
+        answer: "100" 
+    },
+    { 
+        question: "Bir üçgenin kenarları 5 cm, 12 cm ve 13 cm ise üçgenin çeşidi nedir?", 
+        options: ["Dik üçgen", "Eşkenar", "İkizkenar", "Genel üçgen"], 
+        answer: "Dik üçgen" 
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+const scoreEl = document.getElementById("score");
+
+function showQuestion() {
+    nextBtn.style.display = "none";
+    optionsEl.innerHTML = "";
+    questionEl.textContent = quiz[currentQuestion].question;
+    quiz[currentQuestion].options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => selectAnswer(option);
+        optionsEl.appendChild(btn);
+    });
+}
+
+function selectAnswer(selected) {
+    if(selected === quiz[currentQuestion].answer){
+        score += 10; // doğru cevap 10 puan
+    }
+    scoreEl.textContent = "Puan: " + score;
+    nextBtn.style.display = "block";
+}
+
+nextBtn.onclick = () => {
+    currentQuestion++;
+    if(currentQuestion < quiz.length){
+        showQuestion();
+    } else {
+        questionEl.textContent = "Oyun Bitti! Toplam Puan: " + score;
+        optionsEl.innerHTML = "";
+        nextBtn.style.display = "none";
+    }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
